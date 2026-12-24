@@ -888,6 +888,29 @@ h1 em,h2 em{background:linear-gradient(110deg,#15518b,#2375a9,#855018,#15518b) 0
 .brand-text small{font-size:10px;letter-spacing:.2em;margin-top:5px}
 @media(max-width:560px){.qm-cm-logo{width:40px;height:28px}}
 @media(max-width:560px){.brand-text b{font-size:12px}.brand-text small{font-size:8px;letter-spacing:.15em}}
+.nav-links a.active,.mobile-drawer a.active{color:#164f80;font-weight:700}
+.nav-links a.active:after{transform:scaleX(1);background:linear-gradient(90deg,#164f80,#d89a48)}
+.mobile-drawer a.active{background:linear-gradient(90deg,#eaf3ff,#fff7ec);border-color:#b8d3ee;box-shadow:inset 3px 0 #164f80}
+.sec-head h2,#s1 h2,#contact h2,#s0 h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em}
+.sec-head h2 em,#s1 h2 em,#contact h2 em,#s0 h1 em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400}
+#s0 h1{font-size:clamp(36px,4.35vw,62px)}
+#s0 h1 .hero-line{white-space:nowrap}
+.trust-item b,.trust-item span{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.trust-item b{font-size:12px;letter-spacing:.11em}
+.trust-item span{font-size:10px;letter-spacing:.06em}
+#industries .icard-body h3{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:400;letter-spacing:-.025em;color:#102c49}
+#industries .icard-body p{font-family:var(--body);font-size:14px;line-height:1.6;color:#435371}
+#industries .icard-pill{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.glass-card{position:relative;isolation:isolate;overflow:hidden;transition:transform .35s var(--ease-out),box-shadow .35s ease,border-color .35s ease,background-color .35s ease}
+.glass-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff80 48%,transparent 62%);transform:translateX(-125%);transition:transform .7s ease}
+.glass-card:after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px #ffffffaa;opacity:.65}
+.glass-card:hover{transform:translateY(-7px);border-color:#8eb3e8;box-shadow:0 22px 48px -22px #123e6b66,0 0 0 4px #2c72b512}
+.glass-card:hover:before{transform:translateX(125%)}
+.glass-card .icon-badge{transition:transform .35s var(--ease-out),background-color .35s,color .35s,box-shadow .35s}
+.glass-card:hover .icon-badge{transform:translateY(-2px) rotate(-6deg);box-shadow:0 8px 18px #1a5b9633}
+.glass-card h3{transition:color .3s ease,transform .3s ease}
+.glass-card:hover h3{color:#15568c;transform:translateX(2px)}
+@media(prefers-reduced-motion:reduce){.glass-card,.glass-card:before,.glass-card .icon-badge,.glass-card h3{transition:none}.glass-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -953,7 +976,7 @@ h1 em,h2 em{background:linear-gradient(110deg,#15518b,#2375a9,#855018,#15518b) 0
       <div class="hero-split">
         <div class="hero-copy">
           <span class="tag rv">AI &amp; Enterprise Software Engineering</span>
-          <h1 class="rv"><em>Think</em> Beyond.<br><em>Build</em> Beyond.</h1>
+          <h1 class="rv"><span class="hero-line">Turning Intelligence into</span><br><em>Advantage</em>.</h1>
           <p class="lead rv">
             We turn ambitious ideas into intelligent digital solutions that move businesses forward.<br><br>
             At QuinMinds, we engineer intelligent software products and enterprise solutions that redefine possibilities. Powered by advanced technologies, cloud innovation and AI, we help businesses transform, accelerate and scale across industries worldwide.
@@ -976,8 +999,8 @@ h1 em,h2 em{background:linear-gradient(110deg,#15518b,#2375a9,#855018,#15518b) 0
 
       <div class="trust-strip rv">
         <div class="trust-item">
-          <div class="icon-badge sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-          <div><b>8–12 Weeks</b><span>First production release</span></div>
+          <div class="icon-badge sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 9 3 3-3 3M13 15h3"/></svg></div>
+          <div><b>Software, built right</b><span>Scalable digital products</span></div>
         </div>
         <div class="trust-item">
           <div class="icon-badge sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
@@ -1404,6 +1427,26 @@ document.documentElement.classList.add("js");
         btn.setAttribute("aria-expanded", "false");
       });
     });
+  }
+
+  var sectionLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"], .mobile-drawer a[href^="#"]'));
+  var sections = sectionLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var byId = {};
+  sectionLinks.forEach(function(a){ byId[a.getAttribute('href').slice(1)] = byId[a.getAttribute('href').slice(1)] || []; byId[a.getAttribute('href').slice(1)].push(a); });
+  function setActive(id){
+    sectionLinks.forEach(function(a){
+      var active = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', active);
+      if(active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  if(sections.length){
+    var sectionObserver = new IntersectionObserver(function(entries){
+      var visible = entries.filter(function(e){ return e.isIntersecting; }).sort(function(a,b){ return b.intersectionRatio-a.intersectionRatio; })[0];
+      if(visible) setActive(visible.target.id);
+    }, { rootMargin: '-28% 0px -58% 0px', threshold: [0, .08, .2, .5] });
+    sections.forEach(function(section){ sectionObserver.observe(section); });
+    setActive('pillars');
   }
 })();
 
